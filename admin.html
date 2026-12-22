@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pal' Calor | Panel de Administración</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --azul: #0099ff;
+    --azul-oscuro: #0066cc;
+    --amarillo: #ffd700;
+    --amarillo-oscuro: #f5c400;
+    --rojo: #ff4757;
+    --verde: #2ed573;
+    --blanco: #ffffff;
+    --negro: #2f3542;
+    --sombra: 0 10px 30px rgba(0,0,0,0.15);
+  }
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(180deg, #4facfe 0%, #00f2fe 40%, #0099ff 100%);
+    min-height: 100vh;
+    color: var(--negro);
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.95);
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: var(--sombra);
+  }
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.5rem;
+    color: var(--azul);
+    text-align: center;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0 var(--amarillo);
+  }
+  .btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amarillo);
+    color: var(--negro);
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-bottom: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+  .btn-volver:hover { background: var(--amarillo-oscuro); }
+  .seccion-admin {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid rgba(0,0,0,0.08);
+  }
+  .seccion-admin:last-child { border-bottom: none; }
+  .seccion-admin h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.6rem;
+    color: var(--azul-oscuro);
+    margin-bottom: 15px;
+  }
+  .campo {
+    margin-bottom: 15px;
+  }
+  .campo label {
+    display: block;
+    font-weight: 700;
+    color: var(--negro);
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .campo input, .campo select, .campo textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border 0.2s;
+  }
+  .campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: none;
+    border-color: var(--azul);
+  }
+  .campo textarea { min-height: 80px; resize: vertical; }
+  .fila-dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .producto-item {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #eee;
+    position: relative;
+  }
+  .producto-item h4 {
+    color: var(--azul-oscuro);
+    margin-bottom: 10px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+  }
+  .btn-eliminar-prod {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--rojo);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .btn-eliminar-prod:hover { background: #d63031; }
+  .btn-agregar-sabor {
+    background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
+    color: white;
+    padding: 12px 20px;
+    border-radius: 40px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s;
+    font-size: 1rem;
+  }
+  .btn-agregar-sabor:hover { transform: scale(1.03); }
+  .btn-guardar {
+    background: linear-gradient(135deg, var(--verde), #27ae60);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 300px;
+    display: block;
+    margin: 30px auto 0;
+    box-shadow: 0 6px 15px rgba(46,213,115,0.3);
+    transition: all 0.25s;
+    font-family: inherit;
+  }
+  .btn-guardar:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(46,213,115,0.45);
+  }
+  .msg {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: 700;
+    color: var(--verde);
+    display: none;
+  }
+  @media (max-width: 600px) {
+    .fila-dos { grid-template-columns: 1fr; }
+    .container { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>⚙️ Panel de Administración</h1>
+
+  <button class="btn-volver" onclick="location.href='index.html'">📋 Ver página principal</button>
+
+  <form id="form-admin">
+
+    <div class="seccion-admin">
+      <h2>🏷️ Título y Eslogan</h2>
+      <div class="campo">
+        <label>Título del sitio (Logo):</label>
+        <input type="text" id="logo-titulo" value="Pal' Calor" required>
+      </div>
+      <div class="campo">
+        <label>Eslogan del hero:</label>
+        <input type="text" id="hero-eslogan" value="El antojo perfecto para refrescar tu día">
+      </div>
+    </div>
+
+    <div class="seccion-admin">
+      <h2>📞 Contacto y Ubicación</h2>
+      <div class="campo">
+        <label>Número de WhatsApp:</label>
+        <input type="text" id="telefono" value="785-24536">
+      </div>
+      <div class="campo">
+        <label>Ubicación (ej. Santa Cruz):</label>
+        <input type="text" id="ubicacion" value="Santa Cruz">
+      </div>
+    </div>
+
+    <div class="seccion-admin">
+      <h2>🍦 Productos Gourmet</h2>
+      <button type="button" class="btn-agregar-sabor" onclick="agregarProducto()">+ Agregar sabor</button>
+      <div id="lista-productos"></div>
+    </div>
+
+    <button type="submit" class="btn-guardar">💾 Guardar Cambios</button>
+    <div class="msg" id="msg-guardado">✅ Cambios guardados. Refresca index.html para verlos.</div>
+  </form>
+</div>
+
+<script>
+  const STORAGE_KEY = 'palcalor_config';
+
+  // Productos por defecto si no hay nada guardado
+  const productosPorDefecto = [
+    { nombre: 'Oreo', stock: true },
+    { nombre: 'Cappuccino', stock: true },
+    { nombre: 'Dulce de Leche', stock: true },
+    { nombre: 'Cobertura de Chocolate', stock: true },
+    { nombre: 'Maracuyá', stock: true },
+    { nombre: 'Frutilla', stock: false },
+    { nombre: 'Pie de Limón', stock: true },
+  ];
+
+  let config = {
+    logoTitulo: "Pal' Calor",
+    heroEslogan: 'El antojo perfecto para refrescar tu día',
+    telefono: '785-24536',
+    ubicacion: 'Santa Cruz',
+    productos: [...productosPorDefecto]
+  };
+
+  // Cargar valores guardados al abrir el admin
+  function cargarConfig() {
+    const guardado = localStorage.getItem(STORAGE_KEY);
+    if (guardado) {
+      const c = JSON.parse(guardado);
+      config = { ...config, ...c };
+      if (c.productos) config.productos = c.productos;
+    }
+
+    document.getElementById('logo-titulo').value = config.logoTitulo;
+    document.getElementById('hero-eslogan').value = config.heroEslogan;
+    document.getElementById('telefono').value = config.telefono;
+    document.getElementById('ubicacion').value = config.ubicacion;
+
+    renderProductos();
+  }
+
+  // Renderizar lista de productos en el admin
+  function renderProductos() {
+    const contenedor = document.getElementById('lista-productos');
+    contenedor.innerHTML = '';
+
+    config.productos.forEach((p, index) => {
+      const item = document.createElement('div');
+      item.className = 'producto-item';
+      item.innerHTML = `
+        <button type="button" class="btn-eliminar-prod" onclick="eliminarProducto(${index})">×</button>
+        <h4>Sabor #${index + 1}</h4>
+        <div class="fila-dos">
+          <div class="campo">
+            <label>Nombre:</label>
+            <input type="text" value="${p.nombre}" onchange="actualizarNombre(${index}, this.value)">
+          </div>
+          <div class="campo">
+            <label>Disponible:</label>
+            <select onchange="actualizarStock(${index}, this.value)">
+              <option value="true" ${p.stock ? 'selected' : ''}>Sí - Disponible</option>
+              <option value="false" ${!p.stock ? 'selected' : ''}>No - Agotado</option>
+            </select>
+          </div>
+        </div>
+      `;
+      contenedor.appendChild(item);
+    });
+  }
+
+  function agregarProducto() {
+    config.productos.push({ nombre: 'Nuevo sabor', stock: true });
+    renderProductos();
+  }
+
+  function eliminarProducto(index) {
+    if (config.productos.length <= 1) {
+      alert('Debe quedar al menos un producto.');
+      return;
+    }
+    config.productos.splice(index, 1);
+    renderProductos();
+  }
+
+  function actualizarNombre(index, valor) {
+    config.productos[index].nombre = valor;
+  }
+
+  function actualizarStock(index, valor) {
+    config.productos[index].stock = valor === 'true';
+  }
+
+  // Guardar en localStorage
+  document.getElementById('form-admin').addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    config.logoTitulo = document.getElementById('logo-titulo').value;
+    config.heroEslogan = document.getElementById('hero-eslogan').value;
+    config.telefono = document.getElementById('telefono').value;
+    config.ubicacion = document.getElementById('ubicacion').value;
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+
+    const msg = document.getElementById('msg-guardado');
+    msg.style.display = 'block';
+    setTimeout(() => { msg.style.display = 'none'; }, 3000);
+  });
+
+  cargarConfig();
+</script>
+
+</body>
+</html>
