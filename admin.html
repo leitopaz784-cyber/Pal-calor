@@ -192,6 +192,15 @@
 </head>
 <body>
 
+<script>
+  const CLAVE_ADMIN = "palcalor2026";
+  const claveIngresada = prompt("🔐 Ingresa la contraseña de administrador:");
+  if (claveIngresada !== CLAVE_ADMIN) {
+    alert("Acceso denegado");
+    window.location.href = "index.html";
+  }
+</script>
+
 <div class="container">
   <h1>⚙️ Panel de Administración</h1>
 
