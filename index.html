@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pal' Calor | Bolos Gourmet</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-logo">
+      <img src="personaje.png" alt="Personaje" style="width:75px; height:auto; border-radius:6px;">
+      Pal' Calor
+    </div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#conocenos">Conócenos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/78524536" class="btn-whatsapp" target="_blank">WhatsApp</a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="cristal-hielo cristal-izq-1"></div>
+  <div class="cristal-hielo cristal-izq-2"></div>
+  <div class="cristal-hielo cristal-der-1"></div>
+  <div class="cristal-hielo cristal-der-2"></div>
+  <div class="cristal-hielo cristal-der-3"></div>
+
+  <div class="elemento-sabor sabor-izq-1">🍪</div>
+  <div class="elemento-sabor sabor-izq-2">🍫</div>
+  <div class="elemento-sabor sabor-der-1">🍓</div>
+  <div class="elemento-sabor sabor-der-2">🍋</div>
+
+  <div class="salpicadura"></div>
+  <div class="salpicadura"></div>
+  <div class="hero-contenido">
+    <div class="hero-fila-superior">
+      <div class="logo-contenedor">
+        <h1 class="logo" id="logo-titulo">Pal' Calor</h1>
+        <div class="personaje-logo" style="width: 350px !important; height: auto !important;">
+          <img src="personaje.png" alt="Personaje Pal' Calor" style="width: 100%; height: auto; border-radius: 10px;">
+        </div>
+      </div>
+
+      <div class="hero-valores">
+        <div class="valor lado-izq">
+          <span class="icono">🥛</span>
+          <h3>Base de Leche</h3>
+          <p class="detalle">Sabor natural y cremoso en cada mordida.</p>
+        </div>
+        <div class="valor lado-der">
+          <span class="icono">❄️</span>
+          <h3>Siempre Fresquitos</h3>
+          <p class="detalle">Calidad y sabor desde el primer hasta el último bolo.</p>
+        </div>
+        <div class="valor lado-der">
+          <span class="icono">🍓</span>
+          <h3>Variedad Gourmet</h3>
+          <p class="detalle">Desde Oreo hasta Pie de Limón, para todos los gustos.</p>
+        </div>
+      </div>
+
+      <div class="hero-eslogan" id="hero-eslogan">
+        El antojo perfecto<br>para refrescar tu día
+      </div>
+    </div>
+
+    <div class="bolos-hero">
+      <div class="bolo-grande"><img src="Oreo_personaje_igual.png" alt="Oreo" style="object-fit: contain; max-width: 100%; max-height: 100%;"></div>
+      <div class="bolo-grande"><img src="Cappuccino_personaje_igual.png" alt="Cappuccino" style="object-fit: contain; max-width: 100%; max-height: 100%;"></div>
+      <div class="bolo-grande"><img src="Dulce_de_Leche_personaje_igual.png" alt="Dulce de Leche" style="object-fit: contain; max-width: 100%; max-height: 100%;"></div>
+    </div>
+
+    <a href="#productos" class="btn-explorar">🍦 Explorar sabores</a>
+
+    <div class="grafica-frescura">
+      <div class="medidor-frescura">
+        <svg viewBox="0 0 120 120">
+          <circle class="fondo" cx="60" cy="60" r="54"></circle>
+          <circle class="progreso" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="porcentaje">100%</div>
+      </div>
+      <div class="frase-grafica">Sube tu porcentaje de frescura</div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion" id="productos">
+  <div class="container">
+    <h2 class="titulo-seccion">Nuestros Bolos Gourmet</h2>
+    <div class="grid-productos" id="grid"></div>
+  </div>
+</section>
+
+<section class="conocenos" id="conocenos">
+  <div class="container">
+    <h2>¿Quiénes somos?</h2>
+    <p>En Pal' Calor elaboramos bolos gourmet 100% cremosos, siempre fresquitos y con sabor natural a base de leche. Hechos con cariño para endulzar tu día en <span id="ubicacion-conocenos">Santa Cruz</span> y toda la región.</p>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="container">
+    <h2 style="font-size:2rem; margin-bottom:15px;">¡Contáctanos!</h2>
+    <h2 class="subtitulo">Bolos Gourmet</h2>
+    <p class="frase">Sabor Natural a base de Leche</p>
+    <a href="https://wa.me/78524536" class="telefono-footer" id="telefono-footer" target="_blank">📞 785-24536</a>
+    <br>
+    <a href="https://wa.me/78524536?text=Hola,%20quisiera%20pedir%20bolos%20gourmet" class="btn-whatsapp" style="font-size:1.2rem; padding:15px 30px;">Pedir por WhatsApp</a>
+    <p style="margin-top:20px; opacity:0.9;">Pal' Calor Bolos Gourmet • <span id="ubicacion-footer">Santa Cruz</span></p>
+  </div>
+</footer>
+
+<a href="https://wa.me/78524536?text=Hola,%20quisiera%20pedir%20bolos%20gourmet" class="whatsapp-fijo" target="_blank">
+  <span style="font-size:4rem;">💬</span>
+</a>
+
+<script>
+  const productos = [
+    { nombre: 'Oreo', imagen: 'Oreo_personaje_igual.png', color: '#e3e3e3', sabor: 'Base de Leche', stock: true },
+    { nombre: 'Cappuccino', imagen: 'Cappuccino_personaje_igual.png', color: '#8d6e63', sabor: 'Base de Leche', stock: true },
+    { nombre: 'Dulce de Leche', imagen: 'Dulce_de_Leche_personaje_igual.png', color: '#ffe082', sabor: 'Base de Leche', stock: true },
+    { nombre: 'Cobertura de Chocolate', imagen: 'Cobertura_de_Chocolate_personaje_igual.png', color: '#5d4037', sabor: 'Base de Leche', stock: true },
+    { nombre: 'Maracuyá', imagen: 'Maracuya_personaje_igual.png', color: '#fff176', sabor: 'Base de Leche', stock: true },
+    { nombre: 'Frutilla', imagen: 'Frutilla_personaje_igual.png', color: '#ff8a80', sabor: 'Base de Leche', stock: false },
+    { nombre: 'Pie de Limón', imagen: 'Pie_de_Limon_personaje_igual.png', color: '#ccff90', sabor: 'Base de Leche', stock: true },
+  ];
+
+  const grid = document.getElementById('grid');
+  productos.forEach(p => {
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="imagen-wrap" style="background:${p.color};">
+        ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" style="width:100%; height:100%; object-fit:contain; display:block;">` : ''}
+      </div>
+      <div class="nombre">${p.nombre}</div>
+      <span class="sabor-base">${p.sabor}</span>
+      <div class="estado ${p.stock ? 'disponible' : 'agotado'}">
+        ${p.stock ? '✅ Disponible' : '❌ Agotado'}
+      </div>
+      <button class="btn-producto btn-disponible">${p.stock ? 'Pedir por WhatsApp' : 'No disponible'}</button>
+    `;
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
