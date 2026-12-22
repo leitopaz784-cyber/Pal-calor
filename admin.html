@@ -174,6 +174,16 @@
     color: var(--verde);
     display: none;
   }
+  .preview-img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-top: 8px;
+    background: #fff;
+    display: block;
+  }
   @media (max-width: 600px) {
     .fila-dos { grid-template-columns: 1fr; }
     .container { padding: 20px; }
@@ -229,13 +239,13 @@
 
   // Productos por defecto si no hay nada guardado
   const productosPorDefecto = [
-    { nombre: 'Oreo', stock: true },
-    { nombre: 'Cappuccino', stock: true },
-    { nombre: 'Dulce de Leche', stock: true },
-    { nombre: 'Cobertura de Chocolate', stock: true },
-    { nombre: 'Maracuyá', stock: true },
-    { nombre: 'Frutilla', stock: false },
-    { nombre: 'Pie de Limón', stock: true },
+    { nombre: 'Oreo', imagen: 'Oreo_personaje_igual.png', stock: true },
+    { nombre: 'Cappuccino', imagen: 'Cappuccino_personaje_igual.png', stock: true },
+    { nombre: 'Dulce de Leche', imagen: 'Dulce_de_Leche_personaje_igual.png', stock: true },
+    { nombre: 'Cobertura de Chocolate', imagen: 'Cobertura_de_Chocolate_personaje_igual.png', stock: true },
+    { nombre: 'Maracuyá', imagen: 'Maracuya_personaje_igual.png', stock: true },
+    { nombre: 'Frutilla', imagen: 'Frutilla_personaje_igual.png', stock: false },
+    { nombre: 'Pie de Limón', imagen: 'Pie_de_Limon_personaje_igual.png', stock: true },
   ];
 
   let config = {
@@ -280,6 +290,11 @@
             <input type="text" value="${p.nombre}" onchange="actualizarNombre(${index}, this.value)">
           </div>
           <div class="campo">
+            <label>Imagen (archivo en GitHub):</label>
+            <input type="text" value="${p.imagen || ''}" placeholder="ej. Oreo_personaje_igual.png" onchange="actualizarImagen(${index}, this.value)">
+            ${p.imagen ? `<img src="${p.imagen}" class="preview-img" alt="preview">` : ''}
+          </div>
+          <div class="campo">
             <label>Disponible:</label>
             <select onchange="actualizarStock(${index}, this.value)">
               <option value="true" ${p.stock ? 'selected' : ''}>Sí - Disponible</option>
@@ -293,7 +308,7 @@
   }
 
   function agregarProducto() {
-    config.productos.push({ nombre: 'Nuevo sabor', stock: true });
+    config.productos.push({ nombre: 'Nuevo sabor', imagen: '', stock: true });
     renderProductos();
   }
 
@@ -308,6 +323,10 @@
 
   function actualizarNombre(index, valor) {
     config.productos[index].nombre = valor;
+  }
+
+  function actualizarImagen(index, valor) {
+    config.productos[index].imagen = valor;
   }
 
   function actualizarStock(index, valor) {
