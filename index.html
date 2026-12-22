@@ -114,6 +114,7 @@
     <a href="https://wa.me/78524536" class="telefono-footer" id="telefono-footer" target="_blank">📞 785-24536</a>
     <br>
     <a href="https://wa.me/78524536?text=Hola,%20quisiera%20pedir%20bolos%20gourmet" class="btn-whatsapp" style="font-size:1.2rem; padding:15px 30px;">Pedir por WhatsApp</a>
+    <a href="admin.html" style="display:inline-block; margin-top:10px; padding:10px 20px; background:var(--azul); color:#fff; border-radius:20px; text-decoration:none; font-size:0.95rem; font-weight:700;">⚙️ Panel de Administración</a>
     <p style="margin-top:20px; opacity:0.9;">Pal' Calor Bolos Gourmet • <span id="ubicacion-footer">Santa Cruz</span></p>
   </div>
 </footer>
@@ -123,7 +124,9 @@
 </a>
 
 <script>
-  const productos = [
+  const STORAGE_KEY = 'palcalor_config';
+
+  const productosPorDefecto = [
     { nombre: 'Oreo', imagen: 'Oreo_personaje_igual.png', color: '#e3e3e3', sabor: 'Base de Leche', stock: true },
     { nombre: 'Cappuccino', imagen: 'Cappuccino_personaje_igual.png', color: '#8d6e63', sabor: 'Base de Leche', stock: true },
     { nombre: 'Dulce de Leche', imagen: 'Dulce_de_Leche_personaje_igual.png', color: '#ffe082', sabor: 'Base de Leche', stock: true },
@@ -133,16 +136,63 @@
     { nombre: 'Pie de Limón', imagen: 'Pie_de_Limon_personaje_igual.png', color: '#ccff90', sabor: 'Base de Leche', stock: true },
   ];
 
+  let config = {
+    logoTitulo: "Pal' Calor",
+    heroEslogan: 'El antojo perfecto<br>para refrescar tu día',
+    telefono: '78524536',
+    ubicacion: 'Santa Cruz',
+    productos: [...productosPorDefecto]
+  };
+
+  // Leer configuración guardada desde admin.html
+  const guardado = localStorage.getItem(STORAGE_KEY);
+  if (guardado) {
+    const c = JSON.parse(guardado);
+    config = { ...config, ...c };
+    if (c.productos) config.productos = c.productos;
+  }
+
+  // Aplicar título/logo
+  document.getElementById('logo-titulo').textContent = config.logoTitulo;
+
+  // Aplicar eslogan hero
+  document.getElementById('hero-eslogan').innerHTML = config.heroEslogan;
+
+  // Aplicar ubicación
+  document.getElementById('ubicacion-conocenos').textContent = config.ubicacion;
+  document.getElementById('ubicacion-footer').textContent = config.ubicacion;
+
+  // Aplicar teléfono
+  const telDigitos = config.telefono.replace(/\D/g, '');
+
+  const telFooter = document.getElementById('telefono-footer');
+  if (telFooter) telFooter.textContent = `📞 ${config.telefono}`;
+
+  // WhatsApp del menú
+  document.querySelectorAll('a.btn-whatsapp').forEach(a => {
+    if (a.textContent.includes('Pedir por WhatsApp')) {
+      a.href = `https://wa.me/${telDigitos}?text=Hola,%20quisiera%20pedir%20bolos%20gourmet`;
+    } else if (a.textContent.includes('WhatsApp')) {
+      a.href = `https://wa.me/${telDigitos}`;
+    }
+  });
+
+  // WhatsApp flotante
+  const waFijo = document.querySelector('.whatsapp-fijo');
+  if (waFijo) waFijo.href = `https://wa.me/${telDigitos}?text=Hola,%20quisiera%20pedir%20bolos%20gourmet`;
+
+  // Renderizar productos según configuración
   const grid = document.getElementById('grid');
-  productos.forEach(p => {
+  grid.innerHTML = '';
+  config.productos.forEach(p => {
     const card = document.createElement('article');
     card.className = 'card';
     card.innerHTML = `
-      <div class="imagen-wrap" style="background:${p.color};">
+      <div class="imagen-wrap" style="background:${p.color || '#f1f2f6'};">
         ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" style="width:100%; height:100%; object-fit:contain; display:block;">` : ''}
       </div>
       <div class="nombre">${p.nombre}</div>
-      <span class="sabor-base">${p.sabor}</span>
+      <span class="sabor-base">${p.sabor || 'Base de Leche'}</span>
       <div class="estado ${p.stock ? 'disponible' : 'agotado'}">
         ${p.stock ? '✅ Disponible' : '❌ Agotado'}
       </div>
